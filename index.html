@@ -119,10 +119,10 @@ x.fillStyle='#e2b52b';x.fillRect(X-19*sc,sy+12,2.4,H);x.fillRect(X+17*sc,sy+12,2
 x.lineCap='round';for(const d of[-1,1]){const ax=X+d*17*sc,bx=hx+d*7,col=row?'#2a2931':'#1d1c22';x.strokeStyle=col;x.lineWidth=12*sc;x.beginPath();x.moveTo(ax,sy);x.lineTo(bx,hy);x.stroke();x.strokeStyle='#e2b52b';x.lineWidth=2.6;x.stroke();x.fillStyle='#d8a074';x.beginPath();x.arc(bx,hy,6,0,6.3);x.fill()}
 x.fillStyle=hair[i%4];x.beginPath();x.arc(X,sy-18*sc,13*sc,0,6.3);x.fill()}
 
-const GW=()=>Math.max(26,Math.abs(vy)*Math.max(.06,.09-cnt*.001));
+const GW=()=>Math.max(14,Math.abs(vy)*(cnt<3?.09:Math.max(.03,.09-(cnt-2)*.006)));
 function say(s,px,py,c='#fff',z=26){texts.push({s,x:px,y:py,t:0,c,z})}
 const chants=['わっしょい！','せーのっ！','ほりしゅー！','よいしょ！','もういっちょ！'];
-function toss(p,first){const h=first?200:Math.min(2600,150+cnt*24+Math.random()*60+(p?30:0)),v=Math.min(1200,620+cnt*14);G=v*v/(2*h);vy=-v;mode='air';push=1;tone(260,.18,'triangle',.2,620);say(chants[Math.random()*5|0],40+Math.random()*280,catchY+8,'#fff',20)}
+function toss(p,first){const h=first?200:Math.min(2600,150+cnt*24+Math.random()*60+(p?30:0)),v=cnt<3?620:Math.min(3200,620+(cnt-2)*130)*(.92+Math.random()*.2);G=v*v/(2*h);vy=-v;mode='air';push=1;tone(260,.18,'triangle',.2,620);say(chants[Math.random()*5|0],40+Math.random()*280,catchY+8,'#fff',20)}
 function confetti(){for(let i=0;i<30;i++)conf.push({x:180,y:Y-10,vx:(Math.random()-.5)*360,vy:-Math.random()*300-60,r:0,vr:Math.random()*12-6,c:['#ffd23a','#ff5a5a','#5ad1ff','#7dffb0','#fff'][i%5],l:1.2})}
 function ui(){$('n').textContent=cnt;$('hint').hidden=cnt>=3}
 function tap(){if(mode!=='air'||vy<=0)return;const d=y0-Y,gw=GW();
